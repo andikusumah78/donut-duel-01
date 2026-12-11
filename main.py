@@ -57,7 +57,8 @@ def validate_recipe(text):
     # The brief asks for amounts, times, temperatures and a glaze;
     # check the load-bearing ones are present before writing.
     for marker in ("325g bread flour", "7g instant yeast",
-                   "175\u00b0C/350\u00b0F", "Glaze:", "gula aren"):
+                   "175\u00b0C/350\u00b0F", "60-75 sec/side",
+                   "proof 30-40", "Glaze:", "gula aren"):
         if marker not in text:
             raise ValueError("recipe is missing %r" % marker)
     text.encode("utf-8")  # gate requires UTF-8 text
